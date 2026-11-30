@@ -14,7 +14,7 @@ Stop-Service -Name SQLAgent$INST1
 Start-Service -Name SQLAgent$INST1
 ```
 
-![alt text](https://github.com/MohamedAbdelhalem/Acrreditations/blob/main/AG_Monitor_and_Troubleshooting/media/if_restart_is_unsuccessful_fail_over_all_resources_in_the_role.png)
+![alt text](https://github.com/MohamedAbdelhalem/Acrreditations/blob/main/AG_Monitor_and_Troubleshooting/media/if restart is unsuccessful SQL Agent.png)
 
 
 ### 2. In this scenario you are restarting the SQL Server to trigger the automatic failover
