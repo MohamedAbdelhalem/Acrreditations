@@ -35,7 +35,7 @@ mlc.exe --latency_matrix
 
 Produces a latency matrix similar to this illustrative example:
 
-|#|NUMA|Node|
+|yuiy|NUMA|Node|
 |--|--|--|
 |  |0 |1|
 |Node 0| 100| 150|
