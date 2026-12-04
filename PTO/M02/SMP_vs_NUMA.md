@@ -10,4 +10,4 @@
 
 There are interconnects between the nodes to allow the memory to be referenced by other nodes. Memory local to a node is called local memory. Memory located in another node is referred as foreign or remote memory. The cost of local memory access over the cost of foreign memory access is called the NUMA ratio. so. how to know if i have a NUMA ratio?
 
-$NUMA_Ratio=Local Memory LatencyRemote Memory Latency​ =150100=1.5=\frac{150}{100}=1.5$
+$NUMARatio=Local Memory LatencyRemote Memory Latency​ =1.5=\frac{150}{100}=1.5$
