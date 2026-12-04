@@ -29,7 +29,7 @@ It can measure:
 
 For example, the command:
 
-```PowerShell
+```cmd
 mlc.exe --latency_matrix
 ``` 
 
