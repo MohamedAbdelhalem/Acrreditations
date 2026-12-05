@@ -1,3 +1,4 @@
+--Check operating system memory
 SELECT
 master.dbo.numbersize(total_physical_memory_kb / 1024.0,'m') AS Total_RAM_MB,
 master.dbo.numbersize(cast(round(available_physical_memory_kb / 1024.0/ 1024.0,1) as decimal(10,1)),'g') AS Available_RAM_MB,
