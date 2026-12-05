@@ -1,3 +1,4 @@
+--Identify the largest SQL Server memory consumers
 SELECT --TOP (20)
 type,
 master.dbo.numberSize(SUM(pages_kb),'k') AS Memory
