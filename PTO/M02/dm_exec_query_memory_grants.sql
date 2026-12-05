@@ -1,3 +1,4 @@
+--Check query memory grants
 SELECT
 mg.session_id,
 mg.request_id,
