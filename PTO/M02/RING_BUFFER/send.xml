@@ -1,13 +1,64 @@
-<Record id="98854708" type="RING_BUFFER_SCHEDULER" time="71370637" group="SQLServer">
-  <Scheduler address="0x00000209D14A0040">
-    <Action>SCHEDULER_IDLE</Action>
-    <TickCount>71370637</TickCount>
-    <SourceWorker>0x0000020A015BA190</SourceWorker>
-    <TargetWorker>0x0000000000000000</TargetWorker>
-    <WorkerSignalTime>0</WorkerSignalTime>
-    <DiskIOCompleted>0</DiskIOCompleted>
-    <TimersExpired>0</TimersExpired>
-    <NextTimeout>272</NextTimeout>
-    <ReturnCode>0x0</ReturnCode>
-  </Scheduler>
-</Record>
+DROP TABLE IF EXISTS #CacheSample1;
+DROP TABLE IF EXISTS #CacheSample2;
+
+SELECT
+    cache_address,
+    name,
+    type,
+    clock_hand,
+    rounds_count,
+    removed_all_rounds_count
+INTO #CacheSample1
+FROM sys.dm_os_memory_cache_clock_hands;
+
+DECLARE @StartTime DATETIME2 = SYSDATETIME();
+
+WAITFOR DELAY '00:00:10';
+
+DECLARE @EndTime DATETIME2 = SYSDATETIME();
+
+SELECT
+    cache_address,
+    name,
+    type,
+    clock_hand,
+    rounds_count,
+    removed_all_rounds_count
+INTO #CacheSample2
+FROM sys.dm_os_memory_cache_clock_hands;
+
+SELECT
+    s2.name,
+    s2.type,
+    s2.clock_hand,
+
+    s2.rounds_count - s1.rounds_count
+        AS SweepsDuringInterval,
+
+    s2.removed_all_rounds_count
+        - s1.removed_all_rounds_count
+        AS EntriesRemoved,
+
+    CAST(
+        (s2.removed_all_rounds_count
+         - s1.removed_all_rounds_count) * 1.0
+        / NULLIF(
+            DATEDIFF_BIG(
+                MILLISECOND,
+                @StartTime,
+                @EndTime
+            ) / 1000.0,
+            0
+        )
+        AS DECIMAL(18,2)
+    ) AS EntriesRemovedPerSecond
+
+FROM #CacheSample1 AS s1
+JOIN #CacheSample2 AS s2
+    ON s1.cache_address = s2.cache_address
+   AND s1.clock_hand = s2.clock_hand
+
+WHERE s2.removed_all_rounds_count
+      >= s1.removed_all_rounds_count
+
+ORDER BY EntriesRemovedPerSecond DESC;
