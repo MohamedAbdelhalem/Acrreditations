@@ -1,34 +1,13 @@
-<Record id="2527" type="RING_BUFFER_QE_MEM_BUFF_POOL_RESERVE" time="70264232" group="SQLServer">
-  <QueryMemoryBufferPoolReserve>
-    <CountReserved>156</CountReserved>
-    <Operation>Allocate</Operation>
-    <Result>OK</Result>
-    <Outstanding>156</Outstanding>
-  </QueryMemoryBufferPoolReserve>
-  <Stack>
-    <frame id="0">00007FFB695480DE</frame>
-    <frame id="1">00007FFB6954A1EF</frame>
-    <frame id="2">00007FFB6957EBC5</frame>
-    <frame id="3">00007FFB6957B574</frame>
-    <frame id="4">00007FFB6CC81412</frame>
-    <frame id="5">00007FFB6CC810C4</frame>
-    <frame id="6">00007FFB6CC7D4D0</frame>
-    <frame id="7">00007FFB6CC7D702</frame>
-    <frame id="8">00007FFB6CC77A07</frame>
-    <frame id="9">00007FFB6CC785AE</frame>
-    <frame id="10">00007FFB6CC77700</frame>
-    <frame id="11">00007FFB6CF3949F</frame>
-    <frame id="12">00007FFB6CD2D277</frame>
-    <frame id="13">00007FFB6CD2CEFF</frame>
-    <frame id="14">00007FFB6CD2CE39</frame>
-    <frame id="15">00007FFB6E03C0D2</frame>
-    <frame id="16">00007FFB6E03C328</frame>
-    <frame id="17">00007FFB6E04227D</frame>
-    <frame id="18">00007FFB6CCC6950</frame>
-    <frame id="19">00007FFB6CCC3A33</frame>
-    <frame id="20">00007FFB695294A0</frame>
-    <frame id="21">00007FFB69528F6A</frame>
-    <frame id="22">00007FFB6CC655AF</frame>
-    <frame id="23">00007FFB69529035</frame>
-  </Stack>
+<Record id="98854708" type="RING_BUFFER_SCHEDULER" time="71370637" group="SQLServer">
+  <Scheduler address="0x00000209D14A0040">
+    <Action>SCHEDULER_IDLE</Action>
+    <TickCount>71370637</TickCount>
+    <SourceWorker>0x0000020A015BA190</SourceWorker>
+    <TargetWorker>0x0000000000000000</TargetWorker>
+    <WorkerSignalTime>0</WorkerSignalTime>
+    <DiskIOCompleted>0</DiskIOCompleted>
+    <TimersExpired>0</TimersExpired>
+    <NextTimeout>272</NextTimeout>
+    <ReturnCode>0x0</ReturnCode>
+  </Scheduler>
 </Record>
