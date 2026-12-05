@@ -1,3 +1,4 @@
+--Check SQL Server process memory
 SELECT
 master.dbo.NumberSize(physical_memory_in_use_kb,'K') Physical_Memory,
 master.dbo.NumberSize(virtual_address_space_committed_kb,'K') Committed_VAS,
