@@ -1,0 +1,13 @@
+<Record id="1121" type="RING_BUFFER_SCHEDULER_MONITOR" time="67445785" group="SQLServer">
+  <SchedulerMonitorEvent>
+    <SystemHealth>
+      <ProcessUtilization>0</ProcessUtilization>
+      <SystemIdle>94</SystemIdle>
+      <UserModeTime>4687500</UserModeTime>
+      <KernelModeTime>781250</KernelModeTime>
+      <PageFaults>280</PageFaults>
+      <WorkingSetDelta>1142784</WorkingSetDelta>
+      <MemoryUtilization>100</MemoryUtilization>
+    </SystemHealth>
+  </SchedulerMonitorEvent>
+</Record>
