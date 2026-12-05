@@ -1,35 +1,34 @@
-<Record id="1381" type="RING_BUFFER_EXCEPTION" time="61509221" group="SQLServer">
-  <Exception>
-    <Task address="0x00000209E3111828" />
-    <Error>8115</Error>
-    <Severity>16</Severity>
-    <State>5</State>
-    <UserDefined>0</UserDefined>
-    <Origin>1</Origin>
-  </Exception>
+<Record id="2527" type="RING_BUFFER_QE_MEM_BUFF_POOL_RESERVE" time="70264232" group="SQLServer">
+  <QueryMemoryBufferPoolReserve>
+    <CountReserved>156</CountReserved>
+    <Operation>Allocate</Operation>
+    <Result>OK</Result>
+    <Outstanding>156</Outstanding>
+  </QueryMemoryBufferPoolReserve>
   <Stack>
-    <frame id="0">00007FFB68EEA0C1</frame>
-    <frame id="1">00007FFB68F04394</frame>
-    <frame id="2">00007FFB6CCC0C94</frame>
-    <frame id="3">00007FFBA0020500</frame>
-    <frame id="4">00007FFBA00133D7</frame>
-    <frame id="5">00007FFBAC081376</frame>
+    <frame id="0">00007FFB695480DE</frame>
+    <frame id="1">00007FFB6954A1EF</frame>
+    <frame id="2">00007FFB6957EBC5</frame>
+    <frame id="3">00007FFB6957B574</frame>
+    <frame id="4">00007FFB6CC81412</frame>
+    <frame id="5">00007FFB6CC810C4</frame>
     <frame id="6">00007FFB6CC7D4D0</frame>
     <frame id="7">00007FFB6CC7D702</frame>
     <frame id="8">00007FFB6CC77A07</frame>
     <frame id="9">00007FFB6CC785AE</frame>
     <frame id="10">00007FFB6CC77700</frame>
-    <frame id="11">00007FFB6CC82E8B</frame>
-    <frame id="12">00007FFB6CC756F1</frame>
-    <frame id="13">00007FFB6CC75402</frame>
-    <frame id="14">00007FFB68EC9165</frame>
-    <frame id="15">00007FFB68EC9880</frame>
-    <frame id="16">00007FFB68EC94E3</frame>
-    <frame id="17">00007FFB68EF6058</frame>
-    <frame id="18">00007FFB68EF619C</frame>
-    <frame id="19">00007FFB68EF66F6</frame>
-    <frame id="20">00007FFB68EF640B</frame>
-    <frame id="21">00007FFBAAD1E8D7</frame>
-    <frame id="22">00007FFBABFEC53C</frame>
+    <frame id="11">00007FFB6CF3949F</frame>
+    <frame id="12">00007FFB6CD2D277</frame>
+    <frame id="13">00007FFB6CD2CEFF</frame>
+    <frame id="14">00007FFB6CD2CE39</frame>
+    <frame id="15">00007FFB6E03C0D2</frame>
+    <frame id="16">00007FFB6E03C328</frame>
+    <frame id="17">00007FFB6E04227D</frame>
+    <frame id="18">00007FFB6CCC6950</frame>
+    <frame id="19">00007FFB6CCC3A33</frame>
+    <frame id="20">00007FFB695294A0</frame>
+    <frame id="21">00007FFB69528F6A</frame>
+    <frame id="22">00007FFB6CC655AF</frame>
+    <frame id="23">00007FFB69529035</frame>
   </Stack>
 </Record>
