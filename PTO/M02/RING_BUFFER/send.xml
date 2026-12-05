@@ -1,62 +1,7 @@
-<Record id="1121" type="RING_BUFFER_SCHEDULER_MONITOR" time="67445785" group="SQLServer">
-  <SchedulerMonitorEvent>
-    <SystemHealth>
-      <ProcessUtilization>0</ProcessUtilization>
-      <SystemIdle>94</SystemIdle>
-      <UserModeTime>4687500</UserModeTime>
-      <KernelModeTime>781250</KernelModeTime>
-      <PageFaults>280</PageFaults>
-      <WorkingSetDelta>1142784</WorkingSetDelta>
-      <MemoryUtilization>100</MemoryUtilization>
-    </SystemHealth>
-  </SchedulerMonitorEvent>
+<Record id="4532" type="RING_BUFFER_MEMORY_PRESSURE" time="68171317" group="SQLServer">
+  <MemoryPressureEvent>
+    <ClerkSize>158816</ClerkSize>
+    <AllocationPotentialKB>1276688</AllocationPotentialKB>
+    <SeverityLevel>2</SeverityLevel>
+  </MemoryPressureEvent>
 </Record>
-
-
-WITH SchedulerMonitor AS
-(
-    SELECT
-        rb.[timestamp],
-        TRY_CAST(rb.record AS XML) AS RecordXML
-    FROM sys.dm_os_ring_buffers AS rb
-    WHERE rb.ring_buffer_type =
-          'RING_BUFFER_SCHEDULER_MONITOR'
-)
-SELECT
-    [timestamp],
-
-    RecordXML.value(
-        '(/Record/SchedulerMonitorEvent/SystemHealth/ProcessUtilization)[1]',
-        'INT'
-    ) AS SQLServerCPU,
-
-    100 - RecordXML.value(
-        '(/Record/SchedulerMonitorEvent/SystemHealth/SystemIdle)[1]',
-        'INT'
-    ) AS SystemCPU,
-
-    CASE
-        WHEN RecordXML.value(
-            '(/Record/SchedulerMonitorEvent/SystemHealth/ProcessUtilization)[1]',
-            'INT'
-        ) >= 90 THEN 'CRITICAL'
-
-        WHEN RecordXML.value(
-            '(/Record/SchedulerMonitorEvent/SystemHealth/ProcessUtilization)[1]',
-            'INT'
-        ) >= 75 THEN 'HIGH'
-
-        WHEN RecordXML.value(
-            '(/Record/SchedulerMonitorEvent/SystemHealth/ProcessUtilization)[1]',
-            'INT'
-        ) >= 50 THEN 'MEDIUM'
-
-        ELSE 'LOW'
-    END AS SQLCPUSeverity
-
-FROM SchedulerMonitor
-WHERE RecordXML IS NOT NULL
-  AND RecordXML.exist(
-      '/Record/SchedulerMonitorEvent/SystemHealth'
-  ) = 1
-ORDER BY [timestamp] DESC;
