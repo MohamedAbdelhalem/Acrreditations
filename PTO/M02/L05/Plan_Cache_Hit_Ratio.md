@@ -35,7 +35,7 @@ The hit ratio is:
 
 $\frac{9500}{10000}×100=95\%$ 
 
-Interpretation: 95% of those lookups found a cached plan.
+Then, 95% of those lookups found a cached plan.
 
 A high ratio generally suggests effective plan reuse. However, it does not guarantee good query performance.
 
