@@ -1,4 +1,4 @@
-### what is the cache hit ratio?
+### What is the Buffer cache hit ratio?
 
 Its measures the percentage of pages that were found in the buffer pool without having to incur a read from disk. 
 
@@ -11,7 +11,7 @@ When a user session wants to read data from the database, it will read directly 
 $Cache Hit Ratio = \frac{Logical Reads - Physical Reads}\{Logical Reads} x 100$
 
 
-### why this matters?
+### Why these matters?
 
 A read from memory takes approximately `100 nanoseconds`, while a read from disk takes about `8 milliseconds or more`. `1 millisecond = 1,000,000 nanoseconds` The important point about SQL Server read operations is that when selecting data from the database, the user will wait on the complete read operation including all of the physical reads. The time it takes to select from the database depends on how much data will be read and how long it takes for those reads to occur. Even with cache reads, the time it takes to read a large amount of data can be significant. With physical reads, the time will be even longer. 
 
