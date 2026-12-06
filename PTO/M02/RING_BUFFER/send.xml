@@ -4,5 +4,11 @@ SELECT
     cntr_value,
     cntr_type
 FROM sys.dm_os_performance_counters
-WHERE counter_name = 'Lazy writes/sec'
-  AND object_name LIKE '%Buffer Manager%';
+WHERE object_name LIKE '%Buffer Manager%'
+  AND counter_name IN
+  (
+      'Page lookups/sec',
+      'Page reads/sec',
+      'Buffer cache hit ratio',
+      'Buffer cache hit ratio base'
+  );
