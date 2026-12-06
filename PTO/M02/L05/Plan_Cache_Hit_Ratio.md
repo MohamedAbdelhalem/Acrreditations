@@ -24,12 +24,12 @@ The simplified formula is:
 
 $Plan Cache Hit Ratio={Cache Hits}{Cache Lookups} × 100$
 
-Example
+**Example**
 
 Suppose SQL Server performs 10,000 plan-cache lookups:
 
-9,500 result in cache hits.
-500 result in cache misses.
+- 9,500 result in cache hits.
+- 500 result in cache misses.
 
 The hit ratio is:
 
