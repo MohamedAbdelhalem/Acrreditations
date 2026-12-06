@@ -8,6 +8,6 @@ If the Buffer Cache Hit Ratio is 100%, it would suggest that all of the pages ar
 
 When a user session wants to read data from the database, it will read directly from the SQL Server buffer cache (a logical read) or if the buffer cache does not have the data that is requested, the data will be read into the buffer cache from disk (a physical read) and then from the buffer cache. If the requested data is in the buffer cache, then it is called a `buffer hit`. If the data is not in the buffer cache, it is called a `buffer miss`. The ratio of buffer hits to total buffer requests is called the buffer cache hit ratio as can be seen from the following: 
 
-$Cache Hit Ratio = \frac( Logical Reads - Physical Reads )/(Logical Reads) x 100$
+$Cache Hit Ratio = \frac{Logical Reads - Physical Reads}/{Logical Reads} x 100$
 
 
