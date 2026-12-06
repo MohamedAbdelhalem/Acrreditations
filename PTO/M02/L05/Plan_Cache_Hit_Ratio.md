@@ -22,7 +22,7 @@ There are two possible outcomes:
 
 The simplified formula is:
 
-$Plan Cache Hit Ratio={Cache Hits}{Cache Lookups} × 100$
+$Plan Cache Hit Ratio=\frac{Cache Hits}{Cache Lookups} × 100$
 
 **Example**
 
