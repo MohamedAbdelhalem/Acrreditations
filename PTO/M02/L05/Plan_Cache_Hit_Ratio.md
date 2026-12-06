@@ -24,6 +24,10 @@ The simplified formula is:
 
 $Plan Cache Hit Ratio=\frac{Cache Hits}{Cache Lookups} × 100$
 
+**To be reliable** and get data from `sys.dm_os_performance_counters`, then:
+
+$Plan Cache Hit Ratio=\frac{Cache Hit Ratio}{Cache Hit Ratio Base} × 100$
+
 **Example**
 
 Suppose SQL Server performs 10,000 plan-cache lookups:
