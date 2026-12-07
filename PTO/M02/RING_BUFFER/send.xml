@@ -1,17 +1,7 @@
 SELECT
-    pc.instance_name,
-    pc.cntr_value AS CacheHits,
-    base.cntr_value AS CacheLookups,
-    CAST(
-        100.0 * pc.cntr_value /
-        NULLIF(base.cntr_value, 0)
-        AS DECIMAL(10,2)
-    ) AS PlanCacheHitRatio
-FROM sys.dm_os_performance_counters AS pc
-INNER JOIN sys.dm_os_performance_counters AS base
-    ON pc.object_name = base.object_name
-    AND pc.instance_name = base.instance_name
-WHERE pc.object_name LIKE '%:Plan Cache%'
-    AND pc.counter_name = 'Cache Hit Ratio'
-    AND base.counter_name = 'Cache Hit Ratio Base'
-ORDER BY pc.instance_name;
+    object_name,
+    counter_name,
+    cntr_value AS GrantedMemory_KB,
+    cntr_value / 1024.0 AS GrantedMemory_MB
+FROM sys.dm_os_performance_counters
+WHERE counter_name = 'Granted Workspace Memory (KB)';
