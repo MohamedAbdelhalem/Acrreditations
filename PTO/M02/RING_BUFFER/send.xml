@@ -1,3 +1,4 @@
+--This counter represents an instantaneous value, so you don't need to calculate a delta between samples.
 SELECT
     object_name,
     counter_name,
