@@ -1,0 +1,2 @@
+The Database Engine allocates extents from those available in the filegroup using a proportional fill allocation algorithm. For example, in a filegroup with two files, if one file has double the free space of the other, two pages are allocated from that file for every one page allocated from the other file. This means that if allocations continue, all files in a filegroup end up with similar percentage of space used.
+
