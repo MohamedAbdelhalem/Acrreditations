@@ -1,4 +1,4 @@
---In SQL Server Management Studio (SSMS), change the results output format from "Results to Grid" to "Results to Text"
+--In SQL Server Management Studio (SSMS), change the results output format from Results to Grid to Results to Text
 --then exec DBCC MEMORYSTATUS 
 --then replace your output in @dbcc_txt
 
