@@ -7,4 +7,4 @@ CREATE TABLE [dbo].[PersonPhone](
 GO
 
 --Here in this table design it says the the LOB pages for data types: (Varchar(max), nVarchar(max), Text, nText, Varbinary(max), XML, and Json) will be stored on LOB_FG01 'TEXTIMAGE_ON [LOB_FG01]'
---incase you want to change the filegroup you have to create a new table with the new filegroup and insert into it.
+--In case you want to change the filegroup you have to create a new table with the new filegroup and insert into it.
