@@ -5,12 +5,12 @@
 declare @dbcc_txt varchar(max)
 set @dbcc_txt = 'Process/System Counts                                                    Value
 ------------------------------------------------------------------------ --------------------
-Available Physical Memory                                                7688892416
-Available Virtual Memory                                                 140693064044544
-Available Paging File                                                    10239311872
-Working Set                                                              1295093760
+Available Physical Memory                                                7386214400
+Available Virtual Memory                                                 140693068238848
+Available Paging File                                                    10060259328
+Working Set                                                              1295896576
 Percent of Committed Memory in WS                                        100
-Page Faults                                                              803492
+Page Faults                                                              808009
 System physical memory high                                              1
 System physical memory low                                               0
 Process physical memory low                                              0
@@ -21,18 +21,18 @@ Process virtual memory low                                               0
 Memory Manager                                                           KB
 ------------------------------------------------------------------------ -----------
 VM Reserved                                                              38403280
-VM Committed                                                             1172644
+VM Committed                                                             1174036
 Locked Pages Allocated                                                   0
 Large Pages Allocated                                                    0
 Emergency Memory                                                         1024
 Emergency Memory In Use                                                  16
 Target Committed                                                         2048000
-Current Committed                                                        1172648
-Pages Allocated                                                          890592
+Current Committed                                                        1174040
+Pages Allocated                                                          897128
 Pages Reserved                                                           0
-Pages Free                                                               104520
-Pages In Use                                                             889480
-Page Alloc Potential                                                     1056120
+Pages Free                                                               99376
+Pages In Use                                                             897984
+Page Alloc Potential                                                     1047616
 NUMA Growth Phase                                                        0
 Last OOM Factor                                                          0
 Last OS Error                                                            0
@@ -42,12 +42,12 @@ Last OS Error                                                            0
 Memory node Id = 0                                                       KB
 ------------------------------------------------------------------------ -----------
 VM Reserved                                                              38396752
-VM Committed                                                             1172608
+VM Committed                                                             1174000
 Locked Pages Allocated                                                   0
-Pages Allocated                                                          890592
-Pages Free                                                               104520
+Pages Allocated                                                          897128
+Pages Free                                                               99376
 Target Committed                                                         2047960
-Current Committed                                                        1172608
+Current Committed                                                        1174000
 Foreign Committed                                                        0
 Away Committed                                                           0
 Taken Away Committed                                                     0
@@ -168,7 +168,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          128
+Pages Allocated                                                          144
 
 (6 rows affected)
 
@@ -267,7 +267,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          352
+Pages Allocated                                                          360
 
 (6 rows affected)
 
@@ -278,7 +278,7 @@ VM Committed                                                             47796
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          179072
+Pages Allocated                                                          177616
 
 (6 rows affected)
 
@@ -300,7 +300,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          5264
+Pages Allocated                                                          5344
 
 (6 rows affected)
 
@@ -311,7 +311,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          25504
+Pages Allocated                                                          25496
 
 (6 rows affected)
 
@@ -344,7 +344,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          2024
+Pages Allocated                                                          2104
 
 (6 rows affected)
 
@@ -377,7 +377,7 @@ VM Committed                                                             21312
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          49736
+Pages Allocated                                                          49808
 
 (6 rows affected)
 
@@ -542,7 +542,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          20816
+Pages Allocated                                                          21008
 
 (6 rows affected)
 
@@ -652,7 +652,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          1864
+Pages Allocated                                                          2056
 
 (6 rows affected)
 
@@ -663,7 +663,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          192256
+Pages Allocated                                                          199488
 
 (6 rows affected)
 
@@ -971,7 +971,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          10880
+Pages Allocated                                                          10904
 
 (6 rows affected)
 
@@ -982,7 +982,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          20760
+Pages Allocated                                                          20768
 
 (6 rows affected)
 
@@ -993,7 +993,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          3352
+Pages Allocated                                                          3384
 
 (6 rows affected)
 
@@ -1015,7 +1015,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          64
+Pages Allocated                                                          80
 
 (6 rows affected)
 
@@ -1037,7 +1037,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          72
+Pages Allocated                                                          88
 
 (6 rows affected)
 
@@ -1169,7 +1169,7 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          1560
+Pages Allocated                                                          1584
 
 (6 rows affected)
 
@@ -1180,21 +1180,21 @@ VM Committed                                                             0
 Locked Pages Allocated                                                   0
 SM Reserved                                                              0
 SM Committed                                                             0
-Pages Allocated                                                          928
+Pages Allocated                                                          944
 
 (6 rows affected)
 
 Buffer Pool                                                              Pages
 ------------------------------------------------------------------------ -----------
-Database                                                                 22314
+Database                                                                 22068
 Simulated                                                                0
-Target                                                                   144820
-Dirty                                                                    1180
+Target                                                                   143756
+Dirty                                                                    1579
 In IO                                                                    0
 Latched                                                                  1
-IO error                                                                 1533
+IO error                                                                 1532
 In Internal Pool                                                         0
-Page Life Expectancy                                                     103935
+Page Life Expectancy                                                     109666
 
 (9 rows affected)
 
@@ -1236,8 +1236,8 @@ Evicted Mapped                                                           0
 
 Procedure Cache                                                          Value
 ------------------------------------------------------------------------ -----------
-TotalProcs                                                               1112
-TotalPages                                                               37092
+TotalProcs                                                               1129
+TotalPages                                                               38020
 InUsePages                                                               55
 
 (3 rows affected)
@@ -1246,15 +1246,15 @@ Global Memory Objects                                                    Pages
 ------------------------------------------------------------------------ -----------
 Resource                                                                 612
 Locks                                                                    361
-XDES                                                                     187
-DirtyPageTracking                                                        129
+XDES                                                                     192
+DirtyPageTracking                                                        132
 SETLS                                                                    16
 SubpDesc Allocators                                                      16
-SE SchemaManager                                                         412
-SE Column Metadata Cache                                                 895
+SE SchemaManager                                                         414
+SE Column Metadata Cache                                                 896
 SE Column Metadata Cache Store                                           12
 SE Column Store Metadata Cache                                           52
-SQLCache                                                                 1026
+SQLCache                                                                 1055
 Replication                                                              2
 ServerGlobal                                                             2248
 XP Global                                                                2
@@ -1266,10 +1266,10 @@ Query Memory Objects (internal)                                          Value
 ------------------------------------------------------------------------ -----------
 Grants                                                                   0
 Waiting                                                                  0
-Available                                                                76167
-Current Max                                                              76167
-Future Max                                                               76167
-Physical Max                                                             188367
+Available                                                                75269
+Current Max                                                              75269
+Future Max                                                               75269
+Physical Max                                                             188414
 Next Request                                                             0
 Waiting For                                                              0
 Cost                                                                     0
@@ -1282,9 +1282,9 @@ Small Query Memory Objects (internal)                                    Value
 ------------------------------------------------------------------------ -----------
 Grants                                                                   0
 Waiting                                                                  0
-Available                                                                4008
-Current Max                                                              4008
-Future Max                                                               4008
+Available                                                                3961
+Current Max                                                              3961
+Future Max                                                               3961
 
 (5 rows affected)
 
@@ -1292,10 +1292,10 @@ Query Memory Objects (default)                                           Value
 ------------------------------------------------------------------------ -----------
 Grants                                                                   0
 Waiting                                                                  0
-Available                                                                117620
-Current Max                                                              117620
-Future Max                                                               117620
-Physical Max                                                             186185
+Available                                                                116722
+Current Max                                                              116722
+Future Max                                                               116722
+Physical Max                                                             186232
 Next Request                                                             0
 Waiting For                                                              0
 Cost                                                                     0
@@ -1308,16 +1308,16 @@ Small Query Memory Objects (default)                                     Value
 ------------------------------------------------------------------------ -----------
 Grants                                                                   0
 Waiting                                                                  0
-Available                                                                6190
-Current Max                                                              6190
-Future Max                                                               6190
+Available                                                                6143
+Current Max                                                              6143
+Future Max                                                               6143
 
 (5 rows affected)
 
 Optimization Queue (internal)                                            Value
 ------------------------------------------------------------------------ -----------
 Overall Memory                                                           1680998400
-Target Memory                                                            910983168
+Target Memory                                                            902774784
 Last Notification                                                        1
 Timeout                                                                  6
 Early Termination Factor                                                 5
@@ -1360,7 +1360,7 @@ Threshold                                                                -1
 Optimization Queue (default)                                             Value
 ------------------------------------------------------------------------ -----------
 Overall Memory                                                           1680998400
-Target Memory                                                            728006656
+Target Memory                                                            720117760
 Last Notification                                                        1
 Timeout                                                                  6
 Early Termination Factor                                                 5
@@ -1403,14 +1403,14 @@ Threshold                                                                -1
 Memory Pool Manager                                                      KB
 ------------------------------------------------------------------------ -----------
 Reserved Current                                                         0
-Reserved Limit                                                           1056552
+Reserved Limit                                                           1048560
 
 (2 rows affected)
 
 Memory Pool (internal)                                                   KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              445672
-Predicted                                                                445672
+Allocations                                                              445816
+Predicted                                                                445816
 Private Target                                                           0
 Private Limit                                                            0
 Total Target                                                             1945600
@@ -1421,9 +1421,9 @@ OOM Count                                                                0
 
 MEMORYBROKER_FOR_CACHE (internal)                                        KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              42328
+Allocations                                                              42408
 Rate                                                                     0
-Target Allocations                                                       726512
+Target Allocations                                                       718504
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1432,9 +1432,9 @@ Last Notification                                                        1
 
 MEMORYBROKER_FOR_STEAL (internal)                                        KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              205456
+Allocations                                                              205520
 Rate                                                                     0
-Target Allocations                                                       889640
+Target Allocations                                                       881616
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1445,7 +1445,7 @@ MEMORYBROKER_FOR_RESERVE (internal)                                      KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              0
 Rate                                                                     0
-Target Allocations                                                       684184
+Target Allocations                                                       676096
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1456,7 +1456,7 @@ MEMORYBROKER_FOR_COMMITTED (internal)                                    KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              177536
 Rate                                                                     0
-Target Allocations                                                       861720
+Target Allocations                                                       853632
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1467,7 +1467,7 @@ MEMORYBROKER_FOR_HASHED_DATA_PAGES (internal)                            KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              0
 Rate                                                                     0
-Target Allocations                                                       684184
+Target Allocations                                                       676096
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1478,7 +1478,7 @@ MEMORYBROKER_FOR_XTP (internal)                                          KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              20352
 Rate                                                                     0
-Target Allocations                                                       704536
+Target Allocations                                                       696448
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1487,8 +1487,8 @@ Last Notification                                                        1
 
 Memory Pool (default)                                                    KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              443376
-Predicted                                                                815744
+Allocations                                                              451224
+Predicted                                                                823688
 Private Target                                                           0
 Private Limit                                                            0
 Total Target                                                             1945600
@@ -1499,9 +1499,9 @@ OOM Count                                                                0
 
 MEMORYBROKER_FOR_CACHE (default)                                         KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              333488
-Rate                                                                     0
-Target Allocations                                                       1017672
+Allocations                                                              340960
+Rate                                                                     -880
+Target Allocations                                                       1017056
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1510,9 +1510,9 @@ Last Notification                                                        1
 
 MEMORYBROKER_FOR_STEAL (default)                                         KB
 ------------------------------------------------------------------------ -----------
-Allocations                                                              26768
-Rate                                                                     0
-Target Allocations                                                       710952
+Allocations                                                              27144
+Rate                                                                     -8
+Target Allocations                                                       703240
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1522,9 +1522,9 @@ Last Notification                                                        1
 MEMORYBROKER_FOR_RESERVE (default)                                       KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              0
-Rate                                                                     0
-Target Allocations                                                       1056552
-Future Allocations                                                       372368
+Rate                                                                     -72
+Target Allocations                                                       1048560
+Future Allocations                                                       372464
 Overall                                                                  1641600
 Last Notification                                                        1
 
@@ -1534,7 +1534,7 @@ MEMORYBROKER_FOR_HASHED_DATA_PAGES (default)                             KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              0
 Rate                                                                     0
-Target Allocations                                                       684184
+Target Allocations                                                       676096
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1545,7 +1545,7 @@ MEMORYBROKER_FOR_XTP (default)                                           KB
 ------------------------------------------------------------------------ -----------
 Allocations                                                              83120
 Rate                                                                     0
-Target Allocations                                                       767304
+Target Allocations                                                       759216
 Future Allocations                                                       0
 Overall                                                                  1641600
 Last Notification                                                        1
@@ -1567,7 +1567,7 @@ Internal Freed                                                           0
 
 Memory Broker Clerk (Buffer Pool)                                        Pages
 ------------------------------------------------------------------------ ----------------------
-Total                                                                    22314
+Total                                                                    22068
 Simulated                                                                0
 Simulation Benefit                                                       0
 Internal Benefit                                                         0
@@ -1601,6 +1601,23 @@ where column2 not like '%---------%'
 and column2 not like '%rows affected%'
 order by id
 
+select id, Column1 counter_name, Column2 counter_value, Section, Measurements
+from (
+select *, (
+			select top 1 column1 
+			from (
+			select id, LEAD(id,1,1)over(order by id) upcom_id, column1, column2 from (
+			select id, column1, column2 from @memoryStatus where rh = 1)a)b 
+			where ms.id between b.id and b.upcom_id-1) section,
+			(
+			select top 1 column2 
+			from (
+			select id, LEAD(id,1,1)over(order by id) upcom_id, column1, column2 from (
+			select id, column1, column2 from @memoryStatus where rh = 1)a)b 
+			where ms.id between b.id and b.upcom_id-1) measurements
+from @memoryStatus ms)c 
+order by id
+
 select id, Column1 counter_name,
 case when measurements like 'KB%' and rh = 0 then master.dbo.numberSize(cast(replace(cast(Column2 as varbinary(max)),0x0D,'') as float),'KB') 
 else Column2 end counter_value, section
@@ -1620,3 +1637,24 @@ select *, (
 from @memoryStatus ms)c 
 where section like 'MEMORYCLERK%'
 order by case when rh = 0 then cast(replace(cast(Column2 as varbinary(max)),0x0D,'') as float) else 0 end desc
+
+
+select id, Column1 counter_name,
+case when column1 in ('Available Physical Memory','Available Virtual Memory','Available Paging File') and rh = 0 then master.dbo.numberSize(cast(replace(cast(Column2 as varbinary(max)),0x0D,'') as float),'B') 
+else Column2 end counter_value, section
+from (
+select *, (
+			select top 1 column1 
+			from (
+			select id, LEAD(id,1,1)over(order by id) upcom_id, column1, column2 from (
+			select id, column1, column2 from @memoryStatus where rh = 1)a)b 
+			where ms.id between b.id and b.upcom_id-1) section,
+			(
+			select top 1 column2 
+			from (
+			select id, LEAD(id,1,1)over(order by id) upcom_id, column1, column2 from (
+			select id, column1, column2 from @memoryStatus where rh = 1)a)b 
+			where ms.id between b.id and b.upcom_id-1) measurements
+from @memoryStatus ms)c 
+where section like 'Process/System Counts'
+order by id
