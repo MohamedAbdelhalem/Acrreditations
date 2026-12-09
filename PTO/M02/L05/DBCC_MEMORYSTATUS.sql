@@ -1,4 +1,4 @@
---change the result in ssms from grid to text 
+--Change the result in SSMS from Results to Grid to Results to Text 
 --then exec DBCC MEMORYSTATUS 
 --then replace your output in @dbcc_txt
 
