@@ -37,6 +37,27 @@ case when ((b.[Log Flushes/sec] - l.[Log Flushes/sec])/@sec) = 0 then 0 else ((b
 case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0)/@sec)
  / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end [log flush wait per completed log flush Ratio],
 
+case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end [average log flush wait time/ms],
+
+case 
+when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end 
+ < 2 then 'Short average wait'
+when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end 
+between 2.01 and 10 then 'Relatively short average wait'
+when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end 
+between 10.01 and 40 then 'Worth correlating with transaction latency'
+when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end 
+between 40.01 and 80 then 'Potentially significant log-related delay'
+when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flush Wait Time] - l.[Log Flush Wait Time])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end 
+> 80 then 'Investigate urgently if sustained and affecting workload'
+end [average log flush wait time],
+
 (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) Log_write_latency
 
 from (
