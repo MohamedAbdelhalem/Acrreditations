@@ -35,7 +35,7 @@ case when (b.[Log Flushes/sec] - l.[Log Flushes/sec]) < 1 then 0 else ((b.[Trans
 case when (b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec]) < 1 then 0 else ((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0)
  / ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0) end [log flush wait per completed log flush Ratio],
 
-  (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) write_latency
+  (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) Log_write_latency
 
 from (
 select 
