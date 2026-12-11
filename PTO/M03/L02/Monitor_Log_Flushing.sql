@@ -1,3 +1,5 @@
+declare @sec float = 10
+declare @time varchar(10) = convert(varchar(10),dateadd(s, @sec, '2000-01-01'),108)
 declare @LogFlushDB table (database_id int, database_name varchar(550), 
 [Log Bytes Flushed/sec] bigint, [Log Flush Wait Time] bigint, [Log Flush Waits/sec] bigint, [Log Flushes/sec] bigint, [Transactions/sec] bigint)
 
@@ -20,22 +22,22 @@ on p.database_name = db.name
 where db.database_id > 4
 order by database_name
 
-Waitfor Delay '00:00:10'
+Waitfor Delay @time
 
 select b.database_name, 
-master.dbo.numberSize((b.[Log Bytes Flushed/sec] - l.[Log Bytes Flushed/sec])/10, 'B') [Log Bytes Flushed/sec], 
-b.[Transactions/sec] - l.[Transactions/sec] [Transactions/sec],
-b.[Log Flush Wait Time] - l.[Log Flush Wait Time] [Log Flush Wait Time],
-b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec] [Log Flush Waits/sec], 
-b.[Log Flushes/sec] - l.[Log Flushes/sec] [Log Flushes/sec],
+master.dbo.numberSize((b.[Log Bytes Flushed/sec] - l.[Log Bytes Flushed/sec])/@sec, 'B') [Log Bytes Flushed/sec], 
+(b.[Transactions/sec] - l.[Transactions/sec])/@sec [Transactions/sec],
+(b.[Log Flush Wait Time] - l.[Log Flush Wait Time])/@sec [Log Flush Wait Time],
+(b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec [Log Flush Waits/sec], 
+(b.[Log Flushes/sec] - l.[Log Flushes/sec])/@sec [Log Flushes/sec],
 
-case when (b.[Log Flushes/sec] - l.[Log Flushes/sec]) < 1 then 0 else ((b.[Transactions/sec] - l.[Transactions/sec])*1.0)/
+case when ((b.[Log Flushes/sec] - l.[Log Flushes/sec])/@sec) = 0 then 0 else ((b.[Transactions/sec] - l.[Transactions/sec])*1.0)/
 ((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0) end [transactions per log flush Ratio],
 
-case when (b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec]) < 1 then 0 else ((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0)
- / ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0) end [log flush wait per completed log flush Ratio],
+case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 then 0 else (((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0)/@sec)
+ / (((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0)/@sec) end [log flush wait per completed log flush Ratio],
 
-  (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) Log_write_latency
+(1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) Log_write_latency
 
 from (
 select 
