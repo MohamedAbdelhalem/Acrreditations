@@ -58,7 +58,15 @@ when case when ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])/@sec) = 0 th
 > 80 then 'Investigate urgently if sustained and affecting workload'
 end [average log flush wait time],
 
-(1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) Log_write_latency
+(1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) [Log_write_latency/ms],
+case 
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) < 1 then 'Excellent'
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) between 1 and 5 then 'Generally good'
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) between 5.01 and 10 then 'Monitor workload impact'
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) between 10.01 and 20 then 'Investigate if sustained'
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) between 20.01 and 50 then 'Potential I/O performance concern'
+when (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) > 50 then 'Significant latency, especially for synchronous commits'
+end [Log_write_latency]
 
 from (
 select 
