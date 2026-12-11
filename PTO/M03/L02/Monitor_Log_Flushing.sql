@@ -1,19 +1,60 @@
-select 
-database_name, [Log Bytes Flushed/sec],[Log Flush Wait Time],[Log Flush Waits/sec],[Log Flushes/sec] 
+declare @LogFlushDB table (database_id int, database_name varchar(550), 
+[Log Bytes Flushed/sec] bigint, [Log Flush Wait Time] bigint, [Log Flush Waits/sec] bigint, [Log Flushes/sec] bigint, [Transactions/sec] bigint)
+
+insert into @LogFlushDB
+select database_id, database_name, 
+[Log Bytes Flushed/sec],
+[Log Flush Wait Time],
+[Log Flush Waits/sec],
+[Log Flushes/sec],[Transactions/sec]
 from (
-select
-counter_name,
-instance_name database_name,
-cntr_value
+select counter_name, instance_name database_name, cntr_value
 from sys.dm_os_performance_counters
 where object_name like '%Databases%'
-and counter_name in (
-'Log Flushes/sec',
-'Log Flush Waits/sec',
-'Log Flush Wait Time',
-'Log Bytes Flushed/sec'))a
-pivot (max(cntr_value) for counter_name in ([Log Bytes Flushed/sec],[Log Flush Wait Time],[Log Flush Waits/sec],[Log Flushes/sec]))p
+and counter_name in 
+('Log Flushes/sec','Log Flush Waits/sec','Log Flush Wait Time','Log Bytes Flushed/sec','Transactions/sec'))a
+pivot (max(cntr_value) for counter_name in 
+([Log Bytes Flushed/sec],[Log Flush Wait Time],[Log Flush Waits/sec],[Log Flushes/sec],[Transactions/sec]))p
 left outer join sys.databases db 
 on p.database_name = db.name
-where db.database_id > 4 or db.database_id is null
-order by database_name--, counter_name
+where db.database_id > 4
+order by database_name
+
+Waitfor Delay '00:00:10'
+
+select b.database_name, 
+master.dbo.numberSize((b.[Log Bytes Flushed/sec] - l.[Log Bytes Flushed/sec])/10, 'B') [Log Bytes Flushed/sec], 
+b.[Transactions/sec] - l.[Transactions/sec] [Transactions/sec],
+b.[Log Flush Wait Time] - l.[Log Flush Wait Time] [Log Flush Wait Time],
+b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec] [Log Flush Waits/sec], 
+b.[Log Flushes/sec] - l.[Log Flushes/sec] [Log Flushes/sec],
+
+case when (b.[Log Flushes/sec] - l.[Log Flushes/sec]) < 1 then 0 else ((b.[Transactions/sec] - l.[Transactions/sec])*1.0)/
+((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0) end [transactions per log flush Ratio],
+
+case when (b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec]) < 1 then 0 else ((b.[Log Flushes/sec] - l.[Log Flushes/sec])*1.0)
+ / ((b.[Log Flush Waits/sec] - l.[Log Flush Waits/sec])*1.0) end [log flush wait per completed log flush Ratio],
+
+  (1.0*v.io_stall_write_ms)/(1.0*v.num_of_bytes_written) write_latency
+
+from (
+select 
+database_id, database_name, 
+[Log Bytes Flushed/sec],[Log Flush Wait Time],[Log Flush Waits/sec],[Log Flushes/sec], [Transactions/sec]
+from (
+select counter_name, instance_name database_name, cntr_value
+from sys.dm_os_performance_counters 
+where object_name like '%Databases%'
+and counter_name in 
+('Log Flushes/sec','Log Flush Waits/sec','Log Flush Wait Time','Log Bytes Flushed/sec','Transactions/sec'))a
+pivot (max(cntr_value) for counter_name in 
+([Log Bytes Flushed/sec],[Log Flush Wait Time],[Log Flush Waits/sec],[Log Flushes/sec],[Transactions/sec]))p
+left outer join sys.databases db 
+on p.database_name = db.name
+where db.database_id > 4)b inner join @LogFlushDB l
+on b.database_id = l.database_id
+inner join sys.master_files f
+on b.database_id = f.database_id
+cross apply sys.dm_io_virtual_file_stats(b.database_id, f.file_id) v
+where f.type_desc = 'Log'
+order by database_name
