@@ -1,5 +1,5 @@
 select
-DB_NAME(vfs.database_id) DatabaseName,
+DB_NAME(vfs.database_id) DatabaseName, left(physical_name,2) drive,
 mf.name LogicalFileName, reverse(substring(reverse(mf.physical_name),1,charindex('\',reverse(mf.physical_name))-1)) file_name,
 format(vfs.num_of_reads,'###,###,###') num_of_reads, 
 format(vfs.num_of_writes,'###,###,###') num_of_writes,
