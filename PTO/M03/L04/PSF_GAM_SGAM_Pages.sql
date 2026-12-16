@@ -1,9 +1,8 @@
 declare @loop int = 1,
 @PFS int = 1, @GAM int = 2, @SGAM int = 3, @id int = 0
-declare @PFS_table table (id int identity(1,1), PFS_page_id int)
-declare @GAM_table table (id int identity(1,1), GAM_page_id int)
-declare @SGAM_table table (id int identity(1,1), SGAM_page_id int)
-
+declare @PFS_table  table (id int identity(1,1), PFS_page_id int)
+declare @GAM_table  table (id int identity(1,1), GAM_page_id int)
+declare @SGAM_table table (id int identity(1,1),SGAM_page_id int)
 
 while @loop < (40 * 1024 * 1024) + 1
 begin
@@ -33,8 +32,11 @@ begin
 end
 
 
-
-select top 10 p.id, pfs_page_id, GAM_page_id, SGAM_page_id
+select top 10 
+p.id, 
+case when p.id = 1 then '1' else format(pfs_page_id ,'###,###,###') end  PFS_PAGE_ID, 
+case when p.id = 1 then '2' else format(GAM_page_id ,'###,###,###') end  GAM_PAGE_ID, 
+case when p.id = 1 then '3' else format(SGAM_page_id,'###,###,###') end SGAM_PAGE_ID
 from @PFS_table p 
 left outer join @GAM_table g
 on p.id = g.id
