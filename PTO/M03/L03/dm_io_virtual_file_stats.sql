@@ -30,7 +30,11 @@ master.dbo.numbersize((a.[num_of_bytes_read] - b.[num_of_bytes_read])/@sec,'b') 
 (a.[io_stall_read_ms] - b.[io_stall_read_ms])/@sec [io stall read ms/sec] ,
 case when ((a.[num_of_reads] - b.[num_of_reads])/@sec) = 0 then 0 else
 cast(((a.[io_stall_read_ms] - b.[io_stall_read_ms])/@sec) /  ((a.[num_of_reads] - b.[num_of_reads])/@sec) as decimal(10,2)) 
-end [Avg. read Latency/ms per 1 second]
+end [Avg. read Latency/ms per 1 second], CAST(
+        d.reads_delta * 1.0 /
+        NULLIF(@elapsed_seconds, 0)
+        AS DECIMAL(18,2)
+    ) AS read_iops
 from @dm_io_virtual_file_stats b inner join sys.dm_io_virtual_file_stats(NULL,NULL) a
 on a.database_id = b.database_id
 and a.file_id = b.file_id
