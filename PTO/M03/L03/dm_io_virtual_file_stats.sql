@@ -1,5 +1,10 @@
-declare @sec float = 10
-declare @wait varchar(10) = convert(varchar(10),dateadd(s,@sec,'2000-01-01'),108)
+--io_stall_read_ms = represents the cumulative time, in milliseconds, that SQL Server has spent waiting for physical read I/O operations to complete for a specific database file.
+--io_stall_write_ms = represents the cumulative time, in milliseconds, that SQL Server has spent waiting for physical write I/O operations to complete for a specific database file.
+
+--if there is no physical I/O then it will not been shows here
+
+declare @elapsed_seconds float = 10
+declare @wait varchar(10) = convert(varchar(10),dateadd(s,@elapsed_seconds,'2000-01-01'),108)
 declare @dm_io_virtual_file_stats table (
 [database_id] [smallint],
 [file_id] [smallint],
@@ -23,19 +28,25 @@ insert into @dm_io_virtual_file_stats select * from sys.dm_io_virtual_file_stats
 waitfor delay @wait
 
 select 
-a.[database_id],
+db_name(a.[database_id]) database_name,
 a.[file_id],
-(a.[num_of_reads] - b.[num_of_reads]) / @sec [num_of_reads/sec],
-master.dbo.numbersize((a.[num_of_bytes_read] - b.[num_of_bytes_read])/@sec,'b') [avg. size read/sec],
-(a.[io_stall_read_ms] - b.[io_stall_read_ms])/@sec [io stall read ms/sec] ,
-case when ((a.[num_of_reads] - b.[num_of_reads])/@sec) = 0 then 0 else
-cast(((a.[io_stall_read_ms] - b.[io_stall_read_ms])/@sec) /  ((a.[num_of_reads] - b.[num_of_reads])/@sec) as decimal(10,2)) 
-end [Avg. read Latency/ms per 1 second], CAST(
-        d.reads_delta * 1.0 /
-        NULLIF(@elapsed_seconds, 0)
-        AS DECIMAL(18,2)
-    ) AS read_iops
+@elapsed_seconds elapsed_seconds,
+((a.[num_of_reads] - b.[num_of_reads])/@elapsed_seconds) [Read IOPs],
+master.dbo.numbersize((a.[num_of_bytes_read] - b.[num_of_bytes_read])/@elapsed_seconds,'b') [avg. size read/sec],
+(a.[io_stall_read_ms] - b.[io_stall_read_ms])/@elapsed_seconds [io stall read ms/sec] ,
+case when ((a.[num_of_reads] - b.[num_of_reads])/@elapsed_seconds) = 0 then 0 else
+cast(((a.[io_stall_read_ms] - b.[io_stall_read_ms])/@elapsed_seconds) / ((a.[num_of_reads] - b.[num_of_reads])/@elapsed_seconds) as decimal(10,2)) 
+end [Avg. read Latency/ms per 1 second],
+
+((a.[num_of_writes] - b.[num_of_writes])/@elapsed_seconds) [Write IOPs],
+master.dbo.numbersize((a.[num_of_bytes_written] - b.[num_of_bytes_written])/@elapsed_seconds,'b') [avg. size written/sec],
+(a.[io_stall_write_ms] - b.[io_stall_write_ms])/@elapsed_seconds [io stall write ms/sec] ,
+case when ((a.[num_of_writes] - b.[num_of_writes])/@elapsed_seconds) = 0 then 0 else
+cast(((a.[io_stall_write_ms] - b.[io_stall_write_ms])/@elapsed_seconds) / ((a.[num_of_writes] - b.[num_of_writes])/@elapsed_seconds) as decimal(10,2)) 
+end [Avg. write Latency/ms per 1 second]
+
 from @dm_io_virtual_file_stats b inner join sys.dm_io_virtual_file_stats(NULL,NULL) a
 on a.database_id = b.database_id
 and a.file_id = b.file_id
-where a.database_id > 4
+where a.database_id not in (1,3,4)
+order by [Avg. read Latency/ms per 1 second] desc
