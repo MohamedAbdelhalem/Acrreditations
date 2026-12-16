@@ -1,4 +1,4 @@
-### Types of counter and the ditincution between them.
+### Types of counter and the distinction between them.
 
 1. **SQL Server DMVs instant**
    - sys.dm_XX_name `sys.dm_os_waiting_tasks`
