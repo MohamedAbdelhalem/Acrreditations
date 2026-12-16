@@ -1,7 +1,7 @@
 --io_stall_read_ms = represents the cumulative time, in milliseconds, that SQL Server has spent waiting for physical read I/O operations to complete for a specific database file.
 --io_stall_write_ms = represents the cumulative time, in milliseconds, that SQL Server has spent waiting for physical write I/O operations to complete for a specific database file.
 
---If there is no physical I/O, it will not appear here.
+--If no physical I/O operations (reads or writes) occur, they will not appear here.
 
 declare @elapsed_seconds float = 10
 declare @wait varchar(10) = convert(varchar(10),dateadd(s,@elapsed_seconds,'2000-01-01'),108)
