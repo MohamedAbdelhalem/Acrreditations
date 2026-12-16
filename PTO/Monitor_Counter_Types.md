@@ -7,5 +7,5 @@
       Shows cumulative (You have to compare between Capture #1 and Capture #2 and get the average of them)
 
 2. **Windows Perfmon counter**
-  1. instently
+   - deal with it like DMV `stats`
 
