@@ -64,7 +64,7 @@ SQL Server may need to perform a `page split`.
 The sequence is approximately:
 
 1. Navigate the B-tree to locate the destination leaf page.
-2. 1. Determine that the page cannot accommodate the new row.
+2. Determine that the page cannot accommodate the new row.
 3. Allocate a new page.
 4. Acquire the necessary latches to protect the affected B-tree pages.
 5. Redistribute rows between the original and new pages.
