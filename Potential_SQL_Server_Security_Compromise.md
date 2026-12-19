@@ -113,5 +113,5 @@ order by database_name, db_user_name
 
 **Microsoft official** [document](https://learn.microsoft.com/en-us/sql/relational-databases/security/trustworthy-database-property?view=sql-server-ver17)
 
-![alt text](https://github.com/MohamedAbdelhalem/Acrreditations/blob/main/AG_Monitor_and_Troubleshooting/media/TRUSTWORTHY.png)
+![alt text](https://github.com/MohamedAbdelhalem/Acrreditations/blob/main/PTO/media/TRUSTWORTHY.png)
 
