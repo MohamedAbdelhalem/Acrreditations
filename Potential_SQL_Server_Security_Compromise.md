@@ -111,7 +111,7 @@ order by database_name, db_user_name
 1. Disable Trustworthy on the database level.
 2. Give the database owner less privileges.
 
-**Microsoft official** [document](https://learn.microsoft.com/en-us/sql/relational-databases/security/trustworthy-database-property?view=sql-server-ver17)
+**Microsoft official** [documentation](https://learn.microsoft.com/en-us/sql/relational-databases/security/trustworthy-database-property?view=sql-server-ver17)
 
 ![alt text](https://github.com/MohamedAbdelhalem/Acrreditations/blob/main/PTO/media/TRUSTWORTHY.png)
 
