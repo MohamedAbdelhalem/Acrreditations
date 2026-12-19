@@ -108,8 +108,8 @@ order by database_name, db_user_name
 
 ### We could prevent this threat if we do one or all the below:
 
-1. disable Trustworthy on the database level.
-2. make the database owner less privileges.
+1. Disable Trustworthy on the database level.
+2. Give the database owner less privileges.
 
 **Microsoft official** [document](https://learn.microsoft.com/en-us/sql/relational-databases/security/trustworthy-database-property?view=sql-server-ver17)
 
