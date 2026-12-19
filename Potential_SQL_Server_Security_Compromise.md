@@ -42,21 +42,46 @@ exec dbo.check_context_change_login_to_sysadmin
 
 <mark>**Check the properties of this login, and you will find that it is now a member of the sysadmin server role.**</mark>
 
-Search on all procedures or triggers that could be belongs to the attacker, by running the below script:
+Search on all `procedures` or `triggers` that could be belongs to the attacker, by running the below script:
 
 ```sql
-Select o.name, o.type_desc, s.value
+declare @db_name varchar(500), @sql varchar(max)
+declare @db_objects table (database_name varchar(500), object_id bigint, object_name varchar(500), Type_desc varchar(100), line_value nvarchar(max)) 
+declare db cursor fast_forward for
+select name from sys.databases where state_desc = 'online'
+order by database_id
+
+open db
+fetch next from db into @db_name
+while @@fetch_status = 0
+begin
+set @sql = 'USE ['+@db_name+']
+Select db_name(db_id()), o.object_id, ''[''+schema_name(o.schema_id)+''].[''+o.name+'']'', o.type_desc, s.value
 from sys.all_sql_modules sq inner join sys.objects o
 on sq.object_id = o.object_id
 cross apply string_split(sq.definition, CHAR(10))s
 where 
-s.value like '%EXECUTE%'
+s.value like ''%EXECUTE%''
 or 
-s.value like '%LOGIN%'
+s.value like ''%LOGIN%''
 or 
-s.value like '%OWNER%'
+s.value like ''%OWNER%''
 or
-s.value like '%sp_OA%'
+s.value like ''%CALLER%''
+or
+s.value like ''%sp_OA%''
+or
+s.value like ''%xp_cmdshell%'''
+
+insert into @db_objects
+exec(@sql)
+fetch next from db into @db_name
+end
+close db
+deallocate db
+
+select * from @db_objects
+order by database_name, object_id
 ```
 
 **This script:** to know if your database has `TRUSTWORTHY ON` + `database owner` has `sysadmin`
