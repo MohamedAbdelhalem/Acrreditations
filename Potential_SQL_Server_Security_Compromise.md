@@ -1,7 +1,8 @@
 ```
-ALTER database AdventureWorks2022 set trustworthy on
+ALTER database AdventureWorks2022 set trustworthy on;
 go
-create login [appuser] with password = '123456', default_database = AdventureWorksLT2022, check_policy=off, check_expiration = off
+create login [appuser] with password = '123456', default_database = AdventureWorksLT2022,
+check_policy=off, check_expiration = off;
 go
 use AdventureWorks2022
 go
@@ -27,11 +28,11 @@ ORIGINAL_LOGIN() AS [original_login]
 ALTER SERVER ROLE sysadmin ADD MEMBER appuser
 END
 
---change connection of your session or open a new query by the new login [appuser] 
+--Switch your current session's connection to the new login, [appuser], or open a new query using that login
 --and exec AdventureWorks2022.dbo.check_context_change_login_to_sysadmin
 ```
 
-Open a new connection or open a new query on the SSMS using the new login "appuser" 
+In SQL Server Management Studio (SSMS), open a new query using the new login, "appuser" and execute this procedure
 
 ```sql
 Use AdventureWorks2022
@@ -39,6 +40,6 @@ go
 exec dbo.check_context_change_login_to_sysadmin
 ```
 
-check the property of this login and you well find that is now a member of sysadmin server role.
+Check the properties of this login, and you will find that it is now a member of the sysadmin server role.
 
 
