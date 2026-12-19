@@ -73,6 +73,8 @@ s.value like ''%CALLER%''
 or
 s.value like ''%sp_OA%''
 or
+s.value like ''%sp_configure%''
+or
 s.value like ''%xp_cmdshell%'''
 
 insert into @db_objects
