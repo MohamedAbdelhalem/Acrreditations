@@ -1,4 +1,4 @@
-```
+```sql
 ALTER database AdventureWorks2022 set trustworthy on;
 go
 create login [appuser] with password = '123456', default_database = AdventureWorksLT2022,
@@ -44,7 +44,7 @@ Check the properties of this login, and you will find that it is now a member of
 
 Search on all procedures or triggers that could be belongs to the attacker, by running the below script:
 
-```
+```sql
 Select o.name, o.type_desc, s.value
 from sys.all_sql_modules sq inner join sys.objects o
 on sq.object_id = o.object_id
