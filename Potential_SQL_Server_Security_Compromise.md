@@ -105,3 +105,8 @@ deallocate db
 select * from @db
 order by database_name, db_user_name
 ```
+
+### We could prevent this thread if we do one or all the below:
+
+1. disable Trustworthy on the database level.
+2. make the database owner less privileges.
