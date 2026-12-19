@@ -58,3 +58,50 @@ s.value like '%OWNER%'
 or
 s.value like '%sp_OA%'
 ```
+
+**This script:** to know if your database has `TRUSTWORTHY ON` + `database owner` has `sysadmin`
+
+```sql
+select d.name, is_trustworthy_on, l.name database_Login_owner, 
+l.sysadmin owner_has_sysadmin,
+case when cast(l.sysadmin as int) + cast(is_trustworthy_on as int) = 2 
+then 1 else 0 end need_action
+from sys.databases d left outer join sys.syslogins l
+on d.owner_sid = l.sid
+where d.database_id > 4
+go
+```
+
+**This script:** Retrieve all database users and identify their assigned database roles.
+
+```sql
+declare @db table (database_name varchar(500), db_user_name varchar(500), db_role varchar(500))
+declare @db_name varchar(500), @sql varchar(max)
+declare db cursor fast_forward
+for
+select name from sys.databases where database_id > 4 and state_desc = 'online'
+order by name
+
+open db
+fetch next from db into @db_name
+while @@FETCH_STATUS = 0
+begin
+
+set @sql = 'Use ['+@db_name+']
+select db_name(db_id()), u.name db_user_name, dp.name db_role
+from sys.sysusers u inner join sys.database_role_members rm
+on u.uid = rm.member_principal_id
+inner join sys.database_principals dp
+on rm.role_principal_id = dp.principal_id
+where issqluser = 1
+and hasdbaccess = 1
+and u.name not in (select name from sys.schemas)'
+insert into @db exec(@sql)
+fetch next from db into @db_name
+end
+close db
+deallocate db
+
+select * from @db
+order by database_name, db_user_name
+```
