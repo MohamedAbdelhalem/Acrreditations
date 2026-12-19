@@ -40,7 +40,7 @@ go
 exec dbo.check_context_change_login_to_sysadmin
 ```
 
-Check the properties of this login, and you will find that it is now a member of the sysadmin server role.
+<mark>**Check the properties of this login, and you will find that it is now a member of the sysadmin server role.**</mark>
 
 Search on all procedures or triggers that could be belongs to the attacker, by running the below script:
 
