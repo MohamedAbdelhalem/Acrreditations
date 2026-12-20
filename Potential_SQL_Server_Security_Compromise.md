@@ -58,12 +58,12 @@ while @@fetch_status = 0
 begin
 
 set @sql = 'USE ['+@db_name+']
-Select db_name(db_id()), o.object_id, ''[''+schema_name(o.schema_id)+''].[''+o.name+'']'', o.type_desc, s.value, cp.crypt_type_desc
+Select db_name(db_id()), o.object_id, ''[''+schema_name(o.schema_id)+''].[''+o.name+'']'', o.type_desc, 
+s.value, ISNULL(cp.crypt_type_desc,''NOT CERTIFIED'')
 from sys.all_sql_modules sq inner join sys.objects o
 on sq.object_id = o.object_id
 left outer join sys.crypt_properties cp
-on o.schema_id = schema_id(cp.schemaName)
-and o.object_name = cp.ObjectName
+on o.object_id = cp.major_id
 cross apply string_split(sq.definition, CHAR(10))s
 where 
 s.value like ''%EXECUTE%''
