@@ -47,7 +47,7 @@ Search on all `procedures` or `triggers` that could be belongs to the attacker, 
 ```sql
 declare @db_name varchar(500), @sql varchar(max)
 declare @db_objects table (database_name varchar(500), object_id bigint, object_name varchar(500), Type_desc varchar(100), 
-line_value nvarchar(max)) 
+line_value nvarchar(max), crypt_type_desc varchar(100)) 
 declare db cursor fast_forward for
 select name from sys.databases where state_desc = 'online'
 order by database_id
@@ -58,9 +58,12 @@ while @@fetch_status = 0
 begin
 
 set @sql = 'USE ['+@db_name+']
-Select db_name(db_id()), o.object_id, ''[''+schema_name(o.schema_id)+''].[''+o.name+'']'', o.type_desc, s.value
+Select db_name(db_id()), o.object_id, ''[''+schema_name(o.schema_id)+''].[''+o.name+'']'', o.type_desc, s.value, cp.crypt_type_desc
 from sys.all_sql_modules sq inner join sys.objects o
 on sq.object_id = o.object_id
+left outer join sys.crypt_properties cp
+on o.schema_id = schema_id(cp.schemaName)
+and o.object_name = cp.ObjectName
 cross apply string_split(sq.definition, CHAR(10))s
 where 
 s.value like ''%EXECUTE%''
