@@ -7,8 +7,8 @@ SELECT TOP 10 'TopCPU' AS top_type, qp.dbid, qp.objectid, OBJECT_NAME(qp.objecti
 	cp.usecounts, cp.size_in_bytes, cp.cacheobjtype, cp.objtype,
 	(SELECT t1.text AS [text()] FROM master.sys.dm_exec_sql_text(qs.sql_handle) t1 FOR XML PATH(''), TYPE) AS query_statement,
 	qp.query_plan, e.disk_ios_count, e.context_switches_count, master.dbo.numbersize(e.pages_kb,'k') pages_memory_size,--e.pages_allocated_count, 
-	e.original_cost, e.current_cost,
-	sql_handle, qs.plan_handle
+	e.original_cost, e.current_cost
+	--,sql_handle, qs.plan_handle
 FROM sys.dm_exec_query_stats as qs
 	INNER JOIN sys.dm_exec_cached_plans as cp ON cp.plan_handle = qs.plan_handle
 	INNER JOIN sys.dm_os_memory_cache_entries e ON cp.memory_object_address = e.memory_object_address
