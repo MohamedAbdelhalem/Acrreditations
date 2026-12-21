@@ -95,14 +95,30 @@ order by database_name, object_id
 **This script:** to know if your database has `TRUSTWORTHY ON` + `database owner` has `sysadmin`
 
 ```sql
-select d.name, is_trustworthy_on, l.name database_Login_owner, 
-l.sysadmin owner_has_sysadmin,
-case when cast(l.sysadmin as int) + cast(is_trustworthy_on as int) = 2 
-then 1 else 0 end need_action
+select a.*, case 
+when need_action in ('Critical','High') and is_primary = 1 then 
+'USE ['+database_name+'] 
+ALTER AUTHORIZATION ON DATABASE::['+database_name+'] TO ['+l.name+'];'
+when need_action in ('Critical','High') and is_primary = 0 then 'You have to ALTER when it is PRIMARY'
+else 'do nothing' end correct_action
+from (
+select d.name database_name, is_trustworthy_on, l.name database_Login_owner, 
+l.sysadmin owner_has_sysadmin, o.OA [Ole Automation Pro],isnull(dbrs.is_primary_replica,1) is_primary,u.username,
+case 
+when cast(l.sysadmin as int) + cast(is_trustworthy_on as int) = 2 then 'Critical' 
+when cast(l.sysadmin as int) + OA = 2 then 'High'
+when cast(l.sysadmin as int) = 1 then 'Medium'
+else 'clear' end need_action
 from sys.databases d left outer join sys.syslogins l
 on d.owner_sid = l.sid
-where d.database_id > 4
-go
+left outer join sys.dm_hadr_database_replica_states dbrs
+on d.database_id = dbrs.database_id
+and dbrs.is_local = 1
+cross apply (select cast(value as int) OA from sys.configurations where name='Ole Automation Procedures') o
+cross apply (select username from (values ('dbuser')) n(username))u --change the db
+where d.database_id > 4)a
+left outer join sys.syslogins l
+on a.username = l.name
 ```
 
 **This script:** Retrieve all database users and identify their assigned database roles.
