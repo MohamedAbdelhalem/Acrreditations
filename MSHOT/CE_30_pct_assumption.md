@@ -10,9 +10,9 @@ SQL Server uses statistical information, including:
 - Density information: Helps estimate equality predicates and combinations of columns.
 - Row counts: Provides the population against which selectivity is applied.
 
-For example:
+**For example:**
 
-```sq
+```sql
 SELECT *
 FROM Sales.SalesOrderHeader
 WHERE TotalDue > 1000;
@@ -32,7 +32,7 @@ WHERE TotalDue > @Amount
 
 SQL Server may apply a `30%` selectivity assumption.
 
-If the table contains `100,000 rows`:
+**For example,** `30%` selectivity over `100,000 rows` produces an estimated cardinality of `30,000 rows`.
 
 ```sql
 Estimated Rows = 100,000 × 30%
@@ -41,11 +41,24 @@ Estimated Rows = 100,000 × 30%
 
 However, `30%` **is not the default for every predicate or every cardinality estimator version**.
 
-### 3. An important correction
+### 3. Does this apply to every inequality operator?
+
+No. The behavior depends on the operator and estimation context.
+
+| Predicate                | Always assumes 30%? |
+| ------------------------ | ------------------- |
+| `Column > Value`         | No                  |
+| `Column < Value`         | No                  |
+| `Column >= Value`        | No                  |
+| `Column <= Value`        | No                  |
+| `Column <> Value`        | No                  |
+| `Column BETWEEN A AND B` | No                  |
 
 Even when statistics exist, SQL Server might not be able to use their histogram effectively.
 
 **For example:**
+
+**Or**
 
 ```sql
 WHERE YEAR(OrderDate) = 2025
@@ -62,6 +75,6 @@ Similarly, local variables, parameter handling, implicit conversions, and comple
 **Selectivity** = Estimated **proportion of rows** satisfying the predicate.
 **Cardinality** = Estimated **number of rows** satisfying the predicate.
 
-For example, 30% selectivity over 100,000 rows produces an estimated cardinality of 30,000 rows.
+
 
 Your mental model is correct: SQL Server prefers statistical evidence when it can use it, but it has fallback estimation rules when that evidence is insufficient or unusable.
