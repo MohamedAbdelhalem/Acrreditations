@@ -58,8 +58,6 @@ Even when statistics exist, SQL Server might not be able to use their histogram 
 
 **For example:**
 
-**Or**
-
 ```sql
 WHERE YEAR(OrderDate) = 2025
 ```
