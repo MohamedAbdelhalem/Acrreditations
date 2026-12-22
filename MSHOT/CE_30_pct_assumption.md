@@ -72,9 +72,6 @@ Similarly, local variables, parameter handling, implicit conversions, and comple
 
 **Final definition**:
 
-**Selectivity** = Estimated **proportion of rows** satisfying the predicate.
-**Cardinality** = Estimated **number of rows** satisfying the predicate.
+- **Selectivity** = Estimated **proportion of rows** satisfying the predicate.
+- **Cardinality** = Estimated **number of rows** satisfying the predicate.
 
-
-
-Your mental model is correct: SQL Server prefers statistical evidence when it can use it, but it has fallback estimation rules when that evidence is insufficient or unusable.
