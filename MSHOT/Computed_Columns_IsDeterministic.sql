@@ -8,4 +8,3 @@ on t.object_id = c.object_id
 inner join sys.computed_columns cc
 on c.object_id = cc.object_id
 and c.column_id= cc.column_id
-        
