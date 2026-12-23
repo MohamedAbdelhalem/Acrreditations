@@ -19,7 +19,7 @@ Alter Table Sales.Orders Add TotalOrder AS (((Amount * VAT)/100) + Amount);
 GO
 Create Nonclustered Index Idx_TotalOrder on Sales.Orders (TotalOrder) With (ONLINE = ON, MAXDOP = 8)
 ```
-1. The operation does not acquire a schema modification lock (`Sch-M`) on the table and should complete in less than a second, as it only updates the metadata.
+1. The operation `does not acquire` a schema modification lock (`Sch-M`) on the table and should complete in `less than a second`, as it only `updates the metadata`.
 2. All transactions and reports will continue to function normally.
 3. This index can be created `online`, with the `MAXDOP` setting adjusted to optimize execution speed.
 4. Generate transaction log records for the index creation.
