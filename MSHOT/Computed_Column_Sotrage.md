@@ -1,4 +1,4 @@
-### Computed Column Persisted vs non-persisted
+### Computed Column `Persisted` vs `non-persisted`
 
 to choose between adding the computed values inside the table structure or keep it as a function and calculate it once it is called.
 
