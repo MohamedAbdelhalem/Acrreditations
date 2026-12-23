@@ -2,7 +2,7 @@
 
 to choose between adding the computed values inside the table structure or keep it as a function and calculate it once it is called.
 
-**What happens internally when adding a <mark>`Persisted`</mark> computed column in a table with 4TB size?**
+**What happens internally when a <mark>`PERSISTED`</mark> computed column is added to a 4 TB table?**
 
 ```sql
 Alter Table Sales.Orders Add TotalOrder AS (((Amount * VAT)/100) + Amount) Persisted;
@@ -12,7 +12,7 @@ Alter Table Sales.Orders Add TotalOrder AS (((Amount * VAT)/100) + Amount) Persi
 3. This operation `could not` be performed `online`, and a higher `MAXDOP` setting `could not` be applied to speed it up.
 4. Generate transaction log records for the changes.
 
-**What happens internally when adding a <mark>`non-persisted`</mark> computed column and add a non-clustered index in a table with 4TB size?**
+**What happens internally when a <mark>`non-persisted`</mark> computed column is added to a 4 TB table, followed by the creation of a `nonclustered index`?**
 
 ```sql
 Alter Table Sales.Orders Add TotalOrder AS (((Amount * VAT)/100) + Amount);
