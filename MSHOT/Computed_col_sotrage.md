@@ -2,7 +2,7 @@
 
 to choose between adding the computed values inside the table structure or keep it as a function and calculate it once it is called.
 
-**What happens internally when adding a `Persisted` computed column in a table with 4TB size?**
+**What happens internally when adding a <mark>`Persisted`</mark> computed column in a table with 4TB size?**
 
 ```sql
 Alter Table Sales.Orders Add OrderTotal AS (((Amount * VAT)/100) + Amount) Persisted;
