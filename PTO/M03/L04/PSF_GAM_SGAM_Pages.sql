@@ -1,5 +1,5 @@
 declare @loop int = 1,
-@PFS int = 1, @GAM int = 2, @SGAM int = 3, @id int = 0
+@PFS int = 1, @GAM int = 2, @SGAM int = 3, @aux int = 0
 declare @PFS_table  table (id int identity(1,1), PFS_page_id int)
 declare @GAM_table  table (id int identity(1,1), GAM_page_id int)
 declare @SGAM_table table (id int identity(1,1),SGAM_page_id int)
@@ -25,10 +25,10 @@ set @loop = 0
 while @loop < (40 * 1024 * 1024) + 1
 begin
 	insert into @SGAM_table (SGAM_page_id)
-	select (@loop + @SGAM) - 3 - @id + 1
+	select (@loop + @SGAM) - 3 - @aux + 1
 	set @loop += (511233 - 3)
 	set @SGAM += 3
-	set @id += 1
+	set @aux += 1
 end
 
 
