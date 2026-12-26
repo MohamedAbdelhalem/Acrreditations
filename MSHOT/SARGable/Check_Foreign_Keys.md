@@ -65,7 +65,7 @@ Consider:
 SELECT O.OrderID
 FROM dbo.Orders AS O
 INNER JOIN dbo.Customers AS C
-    ON O.CustomerID = C.CustomerID;
+ON O.CustomerID = C.CustomerID;
 ```
 
 If the FK is trusted, SQL Server can potentially eliminate the join.
