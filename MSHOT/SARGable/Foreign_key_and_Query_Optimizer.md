@@ -22,8 +22,8 @@ CREATE TABLE dbo.Orders
     OrderDate DATE,
  
     CONSTRAINT FK_Orders_Customers
-        FOREIGN KEY (CustomerID)
-        REFERENCES dbo.Customers(CustomerID)
+    FOREIGN KEY (CustomerID)
+    REFERENCES dbo.Customers(CustomerID)
 );
 ```
 
@@ -33,7 +33,7 @@ Now execute:
 SELECT O.OrderID, O.OrderDate
 FROM dbo.Orders AS O
 INNER JOIN dbo.Customers AS C
-    ON O.CustomerID = C.CustomerID;
+ON O.CustomerID = C.CustomerID;
 ```
 
 **What does the optimizer know?**
@@ -81,7 +81,7 @@ Now execute:
 SELECT *
 FROM dbo.Orders AS O
 INNER JOIN dbo.Customers AS C
-    ON O.CustomerID = C.CustomerID;
+ON O.CustomerID = C.CustomerID;
 ```
 
 Assuming trusted constraints and a nonnullable foreign key, SQL Server can establish that the join produces exactly 1,000,000 rows.
