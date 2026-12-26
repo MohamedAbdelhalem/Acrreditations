@@ -2,8 +2,8 @@
 
 SQL Server distinguishes between:
 
-- **Enforcing a foreign key:** Preventing new data from violating referential integrity.
-- **Trusting a foreign key:** Knowing that all existing data has been validated against the constraint.
+- **Enforcing a foreign key:** Preventing `new data` from violating referential integrity.
+- **Trusting a foreign key:** Knowing that `all existing data` has been validated against the constraint.
 
 Let's examine both concepts.
 
