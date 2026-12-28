@@ -1,7 +1,8 @@
 **Create this Procedure:** 
 
 ```sql
-CREATE or ALTER PROCEDURE dbo.ParamSniffing(@productid int)
+CREATE or ALTER PROCEDURE dbo.ParamSniffing
+(@productid int)
 as
 begin
 select SalesOrderID, SalesOrderDetailID, ProductID, OrderQty
