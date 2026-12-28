@@ -22,4 +22,4 @@ go
 exec dbo.ParamSniffing @productid = 897
 go
 ```
-`2 rows`
+**`2 rows`**
