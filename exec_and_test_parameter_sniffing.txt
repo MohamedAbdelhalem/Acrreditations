@@ -1,0 +1,9 @@
+exec dbo.sinff @pid = 870
+--4,688 rows
+go
+exec dbo.sinff @pid = 897
+--2 rows
+go
+
+
+
