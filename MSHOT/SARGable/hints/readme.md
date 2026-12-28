@@ -1,11 +1,11 @@
 ```sql
-exec dbo.sinff @pid = 870
+exec dbo.ParamSniffing @productid = 870
 go
 ```
 `4,688 rows`
 
 ```sql
-exec dbo.sinff @pid = 897
+exec dbo.ParamSniffing @productid = 897
 go
 ```
 `2 rows`
