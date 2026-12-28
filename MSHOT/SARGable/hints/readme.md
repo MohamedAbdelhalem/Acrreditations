@@ -11,7 +11,7 @@ where ProductID = @productid
 end
 ```
 
-**Then execute it with those values**
+**Then enable actual execution plan and execute this procedure with those values:**
 
 ```sql
 exec dbo.ParamSniffing @productid = 870
