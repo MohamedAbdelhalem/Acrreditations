@@ -27,7 +27,7 @@ begin
 select SalesOrderID, dmohamed.SalesOrderDetailID, ProductID, OrderQty
 from sales.SalesOrderDetail dmohamed
 where ProductID = @Pid
-OPTION (OPTIMIZE FOR (@pid = '+cast(@avg as nvarchar(200))+'))
+'+isnull('OPTION (OPTIMIZE FOR (@pid = '+cast(@avg as nvarchar(200))+'))','')+'
 end'
 print(@sql)
 exec (@sql)
