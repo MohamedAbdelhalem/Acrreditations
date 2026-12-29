@@ -1,9 +1,10 @@
+--Execute this procedure first, then review the resulting statistics to determine which of the available options is most appropriate.
 exec dbo.stats_data_distribution_using_avg
 @table_name = 'Sales.SalesOrderDetail',
 @column_name = 'ProductID'
 GO
 
-declare @avg_productid int =  
+declare @avg_productid int =  ??
 declare @optimizer varchar(10) = 'recompile'
 --accepted values 
 --1. value 
