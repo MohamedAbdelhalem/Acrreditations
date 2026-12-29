@@ -4,13 +4,13 @@ exec dbo.stats_data_distribution_using_avg
 @column_name = 'ProductID'
 GO
 
-declare @avg_productid int =  ??
-declare @optimizer varchar(10) = 'recompile'
+declare @avg_productid int = 766
+declare @optimizer varchar(10) = 'value'
 --accepted values 
 --1. value 
 --2. unknown
---3. recompile
---4. disable
+--3. disable
+--4. recompile
 declare @sql nvarchar(max)
 set @sql = N'CREATE or ALTER PROCEDURE dbo.ParamSniffing(@productid int)
 as
