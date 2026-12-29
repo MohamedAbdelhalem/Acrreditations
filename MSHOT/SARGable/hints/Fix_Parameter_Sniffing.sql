@@ -11,8 +11,8 @@ declare @optimize varchar(100) = 'value: @productid = 766, unknown'
 --3. value: @productid = 766, unknown
 --4. disable
 --5. recompile
+--6. keep
 declare @sql nvarchar(max)
-select ltrim(rtrim(substring(@optimize,charindex(':',@optimize)+1,len(@optimize))))
 set @sql = N'CREATE or ALTER PROCEDURE dbo.ParamSniffing(@productid int)
 as
 begin
@@ -28,6 +28,7 @@ then 'OPTION (OPTIMIZE FOR ('+ltrim(rtrim(substring(@optimize,charindex(':',@opt
 when @optimize not like '%value%' and @optimize like '%unknown%' then 'OPTION (OPTIMIZE FOR UNKNOWN)'
 when @optimize like '%disable%' then 'OPTION (USE HINT(''DISABLE_PARAMETER_SNIFFING''))'
 when @optimize like '%recompile%' then 'OPTION (RECOMPILE)'
+when @optimize like '%keep%' then 'OPTION (KEEPFIXED PLAN)'
 end,'')+'
 end'
 print(@sql)
