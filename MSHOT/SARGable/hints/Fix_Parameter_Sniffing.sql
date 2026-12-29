@@ -1,26 +1,15 @@
+exec dbo.stats_data_distribution_using_avg
+@table_name = 'Sales.SalesOrderDetail',
+@column_name = 'ProductID'
+GO
+
+declare @avg_productid int =  
 declare @optimizer varchar(10) = 'recompile'
 --accepted values 
 --1. value 
 --2. unknown
 --3. recompile
-declare @avg_productid int, @sql nvarchar(max), @param nvarchar(100) = N'@p_avg int OUTPUT'
-if @optimizer = 'value'
-begin
-set @sql = N'select top 1 @p_avg = ProductID
-from (
-select count(*) rows, ProductID 
-from sales.SalesOrderDetail 
-group by ProductID)a
-where (rows - (select avg(rows) 
-from (
-select count(*) rows, ProductID 
-from sales.SalesOrderDetail 
-group by ProductID)a)) > -1
-order by rows'
-print(@sql)
-exec sp_executesql @sql, @param, @p_avg = @avg_productid OUTPUT
-end
-
+declare @sql nvarchar(max)
 set @sql = N'CREATE or ALTER PROCEDURE dbo.ParamSniffing(@productid int)
 as
 begin
