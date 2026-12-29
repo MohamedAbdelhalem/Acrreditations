@@ -38,11 +38,11 @@ You should see data like that:
 |---|---|---|---|---|---|---|
 |80.0|	766|	455|	460|	466|	1.08695652173913|	1.28755364806867|
 
-**Group %:** the average ProductID is slightly skewed to the right, that means its not in the average like 50%
-**ProductID:** the average ID number
-**Prev_ProductID_row:** the previous numbwer of rows of the previous ProductID
-**avg_ProductID_row:** the average number of rows of the ProductID
-**next_ProductID_row:** the next numbwer of rows of the next ProductID
-**pct_avg_and_prev_id:** the percentage between the differences of the ProductID and the previous ProductID
-**pct_next_id_and_avg:** the percentage between the differences of the next ProductID and the ProductID 
+- **Group %:** the average ProductID is slightly skewed to the right, that means its not in the average like 50%
+- **ProductID:** the average ID number
+- **Prev_ProductID_row:** the previous numbwer of rows of the previous ProductID
+- **avg_ProductID_row:** the average number of rows of the ProductID
+- **next_ProductID_row:** the next numbwer of rows of the next ProductID
+- **pct_avg_and_prev_id:** the percentage between the differences of the ProductID and the previous ProductID
+- **pct_next_id_and_avg:** the percentage between the differences of the next ProductID and the ProductID 
 
