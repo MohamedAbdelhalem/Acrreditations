@@ -10,10 +10,10 @@ Some control the **parameter values used during cardinality estimation**, others
 |--|--|--|--|--|
 |**<mark>OPTIMIZE FOR (@p = 100)</mark>**|	Uses statistics for value 100|	Yes|	Normal recompilation rules|	No|
 |**<mark>OPTIMIZE FOR UNKNOWN</mark>**|	Uses average selectivity based on statistics|	Yes|	Normal recompilation rules|	No|
-|**RECOMPILE**</mark>|	Uses current runtime parameter values|	No |reusable plan for that statement	Every execution|	No|
-|**KEEPFIXED PLAN**</mark>|	Normal estimation, including sniffing|	Yes	|Suppresses statistics-based recompiles|	No|
-|**DISABLE_PARAMETER_SNIFFING**</mark>|	Uses average distribution estimates|	Yes|	Normal recompilation rules|	No|
-|**USE PLAN**</mark>|	Constrained by supplied plan XML|	Yes|	Normal recompilation rules|	Attempts to|
+|<mark>**RECOMPILE**</mark>|	Uses current runtime parameter values|	No |reusable plan for that statement	Every execution|	No|
+|<mark>**KEEPFIXED PLAN**</mark>|	Normal estimation, including sniffing|	Yes	|Suppresses statistics-based recompiles|	No|
+|<mark>**DISABLE_PARAMETER_SNIFFING**</mark>|	Uses average distribution estimates|	Yes|	Normal recompilation rules|	No|
+|<mark>**USE PLAN**</mark>|	Constrained by supplied plan XML|	Yes|	Normal recompilation rules|	Attempts to|
 
 Source: Microsoft Learn: Query Hints (Transact-SQL).
 
