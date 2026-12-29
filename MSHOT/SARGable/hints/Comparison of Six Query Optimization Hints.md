@@ -8,12 +8,12 @@ Some control the **parameter values used during cardinality estimation**, others
 
 |Option	|Cardinality estimation	|Plan caching	|Recompilation behavior	|Forces a specific plan?|
 |--|--|--|--|--|
-|OPTIMIZE FOR (@p = 100)|	Uses statistics for value 100|	Yes|	Normal recompilation rules|	No|
-|OPTIMIZE FOR UNKNOWN|	Uses average selectivity based on statistics|	Yes|	Normal recompilation rules|	No|
-|RECOMPILE|	Uses current runtime parameter values|	No |reusable plan for that statement	Every execution|	No|
-|KEEPFIXED PLAN|	Normal estimation, including sniffing|	Yes	|Suppresses statistics-based recompiles|	No|
-|DISABLE_PARAMETER_SNIFFING|	Uses average distribution estimates|	Yes|	Normal recompilation rules|	No|
-|USE PLAN|	Constrained by supplied plan XML|	Yes|	Normal recompilation rules|	Attempts to|
+|<mark>**OPTIMIZE FOR (@p = 100)**</mark>|	Uses statistics for value 100|	Yes|	Normal recompilation rules|	No|
+|**OPTIMIZE FOR UNKNOWN**</mark>|	Uses average selectivity based on statistics|	Yes|	Normal recompilation rules|	No|
+|**RECOMPILE**</mark>|	Uses current runtime parameter values|	No |reusable plan for that statement	Every execution|	No|
+|**KEEPFIXED PLAN**</mark>|	Normal estimation, including sniffing|	Yes	|Suppresses statistics-based recompiles|	No|
+|**DISABLE_PARAMETER_SNIFFING**</mark>|	Uses average distribution estimates|	Yes|	Normal recompilation rules|	No|
+|**USE PLAN**</mark>|	Constrained by supplied plan XML|	Yes|	Normal recompilation rules|	Attempts to|
 
 Source: Microsoft Learn: Query Hints (Transact-SQL).
 
