@@ -10,6 +10,7 @@ declare @optimizer varchar(10) = 'recompile'
 --1. value 
 --2. unknown
 --3. recompile
+--4. disable
 declare @sql nvarchar(max)
 set @sql = N'CREATE or ALTER PROCEDURE dbo.ParamSniffing(@productid int)
 as
@@ -20,6 +21,7 @@ where ProductID = @productid
 '+isnull(case @optimizer 
 when 'value' then 'OPTION (OPTIMIZE FOR (@productid = '+cast(@avg_productid as nvarchar(200))+'))'
 when 'unknown' then 'OPTION (OPTIMIZE FOR UNKNOWN)'
+when 'disable' then 'OPTION (USE HINT('DISABLE_PARAMETER_SNIFFING'))'
 when 'recompile' then 'OPTION (RECOMPILE)'
 end,'')+'
 end'
