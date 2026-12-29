@@ -21,7 +21,7 @@ where ProductID = @productid
 '+isnull(case @optimizer 
 when 'value' then 'OPTION (OPTIMIZE FOR (@productid = '+cast(@avg_productid as nvarchar(200))+'))'
 when 'unknown' then 'OPTION (OPTIMIZE FOR UNKNOWN)'
-when 'disable' then 'OPTION (USE HINT('DISABLE_PARAMETER_SNIFFING'))'
+when 'disable' then 'OPTION (USE HINT(''DISABLE_PARAMETER_SNIFFING''))'
 when 'recompile' then 'OPTION (RECOMPILE)'
 end,'')+'
 end'
