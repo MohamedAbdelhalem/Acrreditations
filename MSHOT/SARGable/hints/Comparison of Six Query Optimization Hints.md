@@ -1,17 +1,19 @@
-SQL Server: Comparison of Six Query Optimization Hints
+### SQL Server: Comparison of Six Query Optimization Hints
 
 The six options you mentioned influence SQL Server's query optimization, but they operate at different levels.
 
-Some control the parameter values used during cardinality estimation, others control plan recompilation, and one attempts to enforce a specific execution plan.
+Some control the **parameter values used during cardinality estimation**, others control **plan recompilation**, and one attempts to enforce a **specific execution plan**.
 
 1. Comprehensive comparison
-Option	Cardinality estimation	Plan caching	Recompilation behavior	Forces a specific plan?
-OPTIMIZE FOR (@p = 100)	Uses statistics for value 100	Yes	Normal recompilation rules	No
-OPTIMIZE FOR UNKNOWN	Uses average selectivity based on statistics	Yes	Normal recompilation rules	No
-RECOMPILE	Uses current runtime parameter values	No reusable plan for that statement	Every execution	No
-KEEPFIXED PLAN	Normal estimation, including sniffing	Yes	Suppresses statistics-based recompiles	No
-DISABLE_PARAMETER_SNIFFING	Uses average distribution estimates	Yes	Normal recompilation rules	No
-USE PLAN	Constrained by supplied plan XML	Yes	Normal recompilation rules	Attempts to
+
+|Option	|Cardinality estimation	|Plan caching	|Recompilation behavior	|Forces a specific plan?|
+|--|--|--|--|--|
+|OPTIMIZE FOR (@p = 100)|	Uses statistics for value 100|	Yes|	Normal recompilation rules|	No|
+|OPTIMIZE FOR UNKNOWN|	Uses average selectivity based on statistics|	Yes|	Normal recompilation rules|	|No|
+|RECOMPILE|	Uses current runtime parameter values|	No |reusable plan for that statement	Every execution|	No|
+|KEEPFIXED PLAN|	Normal estimation, including sniffing|	Yes	|Suppresses statistics-based recompiles|	No|
+|DISABLE_PARAMETER_SNIFFING|	Uses average distribution estimates|	Yes|	Normal recompilation rules|	No|
+|USE PLAN|	Constrained by supplied plan XML|	Yes|	Normal recompilation rules|	Attempts to|
 
 Source: Microsoft Learn: Query Hints (Transact-SQL).
 
