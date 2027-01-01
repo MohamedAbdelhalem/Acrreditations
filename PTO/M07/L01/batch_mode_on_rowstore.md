@@ -1,5 +1,5 @@
 ### What changes with batch mode on rowstore?
-Batch mode on rowstore requires database to compatibility level 150.
+Batch mode on rowstore requires database to `compatibility level 150`.
 
 Even if a query doesn't access any tables with columnstore indexes, the query processor uses heuristics to decide whether to consider batch mode. The heuristics consist of these checks:
 
